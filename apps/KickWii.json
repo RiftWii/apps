@@ -1,0 +1,31 @@
+{
+  "id": "KickWii",
+  "name": "KickWii",
+  "author": "tobais200",
+  "category": "media",
+  "description": "Watch live streams, past broadcasts and clips from Kick and read or write in the chat; sign in with a QR code on your phone.",
+  "license": "GPL-3.0",
+  "page": "https://github.com/tobais200/kickwii-project",
+  "platforms": [
+    "vwii",
+    "wii"
+  ],
+  "controllers": [
+    "wiimote"
+  ],
+  "source": {
+    "github": "tobais200/kickwii-project",
+    "asset": "kickwii.zip"
+  },
+  "format": "zip",
+  "install": [
+    {
+      "from": "apps/KickWii/",
+      "to": "apps/KickWii/"
+    }
+  ],
+  "pin": {
+    "tag": "kickwii-v1.2",
+    "sha256": "bcb5a4acd34ca874695229a81c3258d12d8b2067b82e4d69ce62b11ea034bd8d"
+  }
+}
