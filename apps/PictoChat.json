@@ -1,0 +1,34 @@
+{
+  "id": "PictoChat",
+  "name": "PictoChat",
+  "author": "quatric",
+  "category": "online",
+  "description": "Join PictoChat Online's rooms to type with DS-style keyboards and draw with the pointer, or host a local room for nearby DS consoles.",
+  "license": "GPL-3.0",
+  "page": "https://github.com/quatric/PictoChat-Client",
+  "platforms": [
+    "vwii",
+    "wii"
+  ],
+  "controllers": [
+    "wiimote",
+    "classic",
+    "gamecube",
+    "keyboard"
+  ],
+  "source": {
+    "github": "quatric/PictoChat-Client",
+    "asset": "PictoChat-Wii.zip"
+  },
+  "format": "zip",
+  "install": [
+    {
+      "from": "apps/PictoChat/",
+      "to": "apps/PictoChat/"
+    }
+  ],
+  "pin": {
+    "tag": "v1.4.5",
+    "sha256": "beb37e9f356c138be9fa50ee34aa2ff638daecf91c3dc7cf5ff7b077bc2fcc80"
+  }
+}

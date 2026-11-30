@@ -1,0 +1,34 @@
+{
+  "id": "tuxracer",
+  "name": "Tux Racer",
+  "author": "Sunspire Studios, wazarbir-20",
+  "category": "games",
+  "description": "Slide Tux the penguin down snowy mountains, grabbing herring and doing tricks; a port of the free 3D racer.",
+  "license": "GPL-2.0",
+  "page": "https://github.com/wazarbir-20/tuxracer-wii",
+  "platforms": [
+    "mini",
+    "vwii",
+    "wii"
+  ],
+  "controllers": [
+    "wiimote",
+    "nunchuk",
+    "gamecube"
+  ],
+  "source": {
+    "github": "wazarbir-20/tuxracer-wii",
+    "asset": "TuxRacer-Wii-*[0-9].zip"
+  },
+  "format": "zip",
+  "install": [
+    {
+      "from": "apps/tuxracer/",
+      "to": "apps/tuxracer/"
+    }
+  ],
+  "pin": {
+    "tag": "v0.61-wii1",
+    "sha256": "ab606986b9023f798caf8fc0e76c7b607a234c2402c0031feb73546ff3751ecd"
+  }
+}

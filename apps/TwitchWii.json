@@ -1,0 +1,33 @@
+{
+  "id": "TwitchWii",
+  "name": "TwitchWii",
+  "author": "tobais200",
+  "category": "media",
+  "description": "Watch Twitch live streams, past broadcasts and clips and use the chat; sign in with a QR code on your phone.",
+  "license": "GPL-3.0",
+  "page": "https://github.com/tobais200/twichwii-project",
+  "platforms": [
+    "vwii",
+    "wii"
+  ],
+  "controllers": [
+    "wiimote",
+    "classic",
+    "gamecube"
+  ],
+  "source": {
+    "github": "tobais200/twichwii-project",
+    "asset": "twichwii.zip"
+  },
+  "format": "zip",
+  "install": [
+    {
+      "from": "apps/TwitchWii/",
+      "to": "apps/TwitchWii/"
+    }
+  ],
+  "pin": {
+    "tag": "twichwii-v1.2",
+    "sha256": "94f44a67144580a49a0d6112ad0e4c675ec8e45e609649a9a1d424d2e5fbb513"
+  }
+}
