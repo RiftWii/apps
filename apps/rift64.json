@@ -16,10 +16,10 @@
     "gamecube"
   ],
   "source": {
-    "github": "RiftWii/not64",
+    "github": "RiftWii/rift64",
     "asset": "Rift64-Wii-Latest.zip"
   },
-  "page": "https://github.com/RiftWii/not64/tree/rift64",
+  "page": "https://github.com/RiftWii/rift64",
   "format": "zip",
   "install": [
     {
