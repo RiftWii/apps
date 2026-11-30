@@ -1,0 +1,41 @@
+{
+  "id": "rift64",
+  "name": "Rift64",
+  "author": "KakarottoCake",
+  "category": "emulators",
+  "description": "Nintendo 64 emulator built for speed; RiftWii lists your N64 games and starts them in it.",
+  "license": "GPL-3.0-or-later",
+  "platforms": [
+    "vwii",
+    "wii"
+  ],
+  "controllers": [
+    "wiimote",
+    "nunchuk",
+    "classic",
+    "gamecube"
+  ],
+  "source": {
+    "github": "RiftWii/not64",
+    "asset": "Rift64-Wii-Latest.zip"
+  },
+  "page": "https://github.com/RiftWii/not64/tree/rift64",
+  "format": "zip",
+  "install": [
+    {
+      "from": "apps/rift64/",
+      "to": "apps/rift64/"
+    },
+    {
+      "from": "rift64/",
+      "to": "rift64/"
+    }
+  ],
+  "data_folders": [
+    "rift64"
+  ],
+  "pin": {
+    "tag": "rift64-1.0",
+    "sha256": "2b6e3d9c9ea3da94a505450a0e9e735d06979527934bef3e2d7eac963b71f490"
+  }
+}
