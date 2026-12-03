@@ -4,7 +4,8 @@
 # Once a day: pin every GitHub app to its newest release (or a nightly
 # fork's newest build) and open one pull request with the new pins. Nothing
 # changes for players until a maintainer merges it: the review is the
-# approval.
+# approval. Each waiting release also gets an issue that mentions the app's
+# main developer (scripts/update_issues.py), so no update goes unnoticed.
 name: update
 
 on:
@@ -15,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: update
@@ -60,12 +62,14 @@ jobs:
         run: |
           if git diff --quiet -- apps; then
             echo "Every app is on its newest release."
+            : > "$RUNNER_TEMP/changed.txt"
             exit 0
           fi
           git config user.name "riftwii"
           git config user.email "riftwii@localhost"
           git switch -C update/pins
           git add apps
+          git diff --cached --name-only > "$RUNNER_TEMP/changed.txt"
           git commit -q -m "New releases: $(git diff --cached --name-only | sed 's#apps/##; s#\.json##' | paste -sd ' ' -)"
           git push -f origin update/pins
           if ! gh pr view update/pins --json state --jq .state 2>/dev/null | grep -q OPEN; then
@@ -76,3 +80,12 @@ jobs:
               echo "::notice::New pins are on the update/pins branch; open a pull request from it: https://github.com/${{ github.repository }}/compare/main...update/pins"
             fi
           fi
+
+      # Runs every day, also when nothing is new, so an issue whose release
+      # was merged is closed.
+      - name: Tell the developers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          base=$(git rev-parse main)
+          xargs -a "$RUNNER_TEMP/changed.txt" python3 -I scripts/update_issues.py "$base"
