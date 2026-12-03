@@ -11,16 +11,16 @@
   ],
   "source": {
     "github": "Doosan-The-Destroyer/Blue-Box-Dodge-HomeBrew",
-    "asset": "Blue.Box.Dodge.zip"
+    "asset": "BlueBoxDodge.zip"
   },
   "format": "zip",
   "pin": {
     "tag": "v1.0",
-    "sha256": "8607356398dba2a79fea43cc08483e7825280b26da0ca0a7bf003c82306a5df4"
+    "sha256": "9fd5799cb967724369beccea2874abec61c8c1777fd425701ef330b95f7958da"
   },
   "install": [
     {
-      "from": "Blue Box Dodge/BlueBoxDodge/",
+      "from": "BlueBoxDodge/",
       "to": "apps/BlueBoxDodge/"
     }
   ]
