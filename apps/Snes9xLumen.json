@@ -1,0 +1,33 @@
+{
+  "id": "Snes9xLumen",
+  "name": "Snes9x Lumen",
+  "author": "SebastianMauricioC",
+  "category": "emulators",
+  "description": "A Super Nintendo emulator, a Snes9x RX fork with a new menu and USB controllers. Shares Snes9x RX's settings and saves.",
+  "page": "https://github.com/SebastianMauricioC/Snes9xLumen",
+  "platforms": [
+    "wii",
+    "vwii"
+  ],
+  "controllers": [
+    "wiimote",
+    "nunchuk",
+    "classic",
+    "gamecube"
+  ],
+  "source": {
+    "github": "SebastianMauricioC/Snes9xLumen",
+    "asset": "Snes9xLumen-*.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v1.1.0",
+    "sha256": "850e3f0cd6004388bb1a47c7f7ac9d779770880a2e5a435449390775099fa706"
+  },
+  "install": [
+    {
+      "from": "apps/Snes9xLumen/",
+      "to": "apps/Snes9xLumen/"
+    }
+  ]
+}
