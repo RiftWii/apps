@@ -25,7 +25,7 @@
     }
   ],
   "pin": {
-    "tag": "kickwii-v1.2",
-    "sha256": "bcb5a4acd34ca874695229a81c3258d12d8b2067b82e4d69ce62b11ea034bd8d"
+    "tag": "kickwii-v1.3",
+    "sha256": "66e0f490ced3759ba801567663720c1dd6fecfaf91b80ef345b61a555e9b197f"
   }
 }

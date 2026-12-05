@@ -20,8 +20,8 @@
   "page": "https://github.com/emukidid/cleanrip",
   "format": "zip",
   "pin": {
-    "sha256": "95e02c5e5d4c06334853d0f46a412634059c083fe73a5a35e48f5b2de82db8a5",
-    "tag": "2.4"
+    "tag": "2.4.1",
+    "sha256": "0a680f02f14faa75b995bbcd0850bbde411f10e56d787433b8bef28bf405b00f"
   },
   "install": [
     {
