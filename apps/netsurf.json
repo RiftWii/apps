@@ -1,7 +1,7 @@
 {
   "id": "netsurf",
   "name": "NetSurf Wii",
-  "author": "quatric",
+  "author": "quatric, cmyksoda",
   "category": "internet",
   "description": "NetSurf, a web browser (an experimental build of 3.12).",
   "platforms": [
