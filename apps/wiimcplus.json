@@ -3,7 +3,8 @@
   "name": "WiiMC+",
   "author": "Passha64",
   "category": "media",
-  "description": "WiiMC fork, after WiiMC-SS",
+  "description": "Plays videos and music from SD, USB, network shares and DVD, plus online radio, TV and YouTube (RiiTube). Based on WiiMC and WiiMC-SS.",
+  "license": "GPL-3.0",
   "page": "https://github.com/Passha64/WiiMCPlus",
   "platforms": [
     "wii",
