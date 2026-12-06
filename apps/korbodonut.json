@@ -21,8 +21,8 @@
   "page": "https://github.com/korbosoft/korbo-donut",
   "format": "zip",
   "pin": {
-    "sha256": "63589ca04635058d890968d731020b946fcceb0ec8407610812ab8bdf8b158bb",
-    "tag": "v8.7.0"
+    "tag": "v8.9.0",
+    "sha256": "4b48b9675d36226f478fde102d4c75235297964a6de7f383e02a76aebd14d2ac"
   },
   "install": [
     {
