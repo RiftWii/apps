@@ -19,8 +19,8 @@
   },
   "format": "zip",
   "pin": {
-    "tag": "v1.8.1",
-    "sha256": "d7b1f4a0d896d6c4f6b2238a4bd0fb915cb4747687dceac41edf0c8cc1b071c1"
+    "tag": "v1.8.3",
+    "sha256": "54e222f589152ae46c64bb6d2e562d3a56eb2d37b2f9960c5a673aabafa9617e"
   },
   "data_folders": [
     "slippwii"
