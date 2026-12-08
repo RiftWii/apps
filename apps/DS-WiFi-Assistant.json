@@ -1,0 +1,29 @@
+{
+  "id": "DS-WiFi-Assistant",
+  "name": "DS-WiFi-Assistant",
+  "author": "quatric",
+  "category": "online",
+  "description": "Gets a Nintendo DS online: the Wii makes an open Wi-Fi network the DS can join and shares its wired internet (needs the Wii LAN Adapter).",
+  "page": "https://github.com/quatric/DS-WiFi-Assistant",
+  "platforms": [
+    "wii"
+  ],
+  "controllers": [
+    "wiimote"
+  ],
+  "source": {
+    "github": "quatric/DS-WiFi-Assistant",
+    "asset": "DS-WiFi-Assistant-Wii.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v1.1.1",
+    "sha256": "d92d874cee633965eee33916f83bebc5e452d8077c9b60d4780f62e11804fa03"
+  },
+  "install": [
+    {
+      "from": "apps/DS-WiFi-Assistant/",
+      "to": "apps/DS-WiFi-Assistant/"
+    }
+  ]
+}
