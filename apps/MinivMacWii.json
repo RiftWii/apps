@@ -1,0 +1,34 @@
+{
+  "id": "MinivMacWii",
+  "name": "Mini vMac Wii",
+  "author": "quatric",
+  "category": "emulators",
+  "description": "Classic Macintosh emulator, from the Mac 128K to the IIx. Bring your own Mac ROMs; mouse, keyboard and an on-screen keyboard work.",
+  "page": "https://github.com/quatric/minivmac-wii",
+  "platforms": [
+    "wii",
+    "vwii"
+  ],
+  "controllers": [
+    "wiimote",
+    "nunchuk",
+    "classic",
+    "gamecube",
+    "keyboard"
+  ],
+  "source": {
+    "github": "quatric/minivmac-wii",
+    "asset": "MinivMacWii-*-hbc.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v1.1.0",
+    "sha256": "9dc271f3f02e0d9b5e4b6d5697353b9ea9e60df7fb38bf255f2dd23ff2448a08"
+  },
+  "install": [
+    {
+      "from": "apps/MinivMacWii/",
+      "to": "apps/MinivMacWii/"
+    }
+  ]
+}
