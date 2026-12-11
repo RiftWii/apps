@@ -5,7 +5,7 @@
   "category": "media",
   "description": "Watch Twitch live streams, past broadcasts and clips and use the chat; sign in with a QR code on your phone.",
   "license": "GPL-3.0",
-  "page": "https://github.com/tobais200/twichwii-project",
+  "page": "https://github.com/tobais200/twitchwii-project",
   "platforms": [
     "vwii",
     "wii"
@@ -16,8 +16,8 @@
     "gamecube"
   ],
   "source": {
-    "github": "tobais200/twichwii-project",
-    "asset": "twichwii.zip"
+    "github": "tobais200/twitchwii-project",
+    "asset": "twitchwii.zip"
   },
   "format": "zip",
   "install": [
@@ -27,7 +27,7 @@
     }
   ],
   "pin": {
-    "tag": "v1.4",
-    "sha256": "063a85b0c9c1e3bf991e8ba44f2d9066ced1d19a79beab135e788a5b6a0b193c"
+    "tag": "v1.6",
+    "sha256": "856886b50bfa7e03e4166365894ded8d8a9e31bffcb38edea23745d2a5ea5c65"
   }
 }
