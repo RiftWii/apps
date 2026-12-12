@@ -22,8 +22,8 @@
   "page": "https://github.com/quatric/GodModeWii",
   "format": "zip",
   "pin": {
-    "tag": "v0.21.0",
-    "sha256": "5e6f3a0d0cea4485504650be16b8fa18454b2dc1dbbfb89d3cec445acef04258"
+    "tag": "v0.22.0",
+    "sha256": "8a2590dc308bf9af9ed766105419d15c73b7e746ee9f3119e86d69e6b9c20a04"
   },
   "install": [
     {
