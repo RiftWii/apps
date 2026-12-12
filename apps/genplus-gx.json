@@ -16,12 +16,13 @@
     "gamecube"
   ],
   "source": {
-    "url": "https://bitbucket.org/eke/genesis-plus-gx/downloads/genplus-gx-1.7.5-RC1.7z",
-    "version": "1.7.5-2026.09.23"
+    "url": "https://github.com/ekeeke/Genesis-Plus-GX/raw/2499cd3e3d1d8b7d0130d8b2825adb4cc608b2c0/builds/genplus_wii.dol",
+    "version": "1.7.5-2026.11.11",
+    "released": "2026-11-11"
   },
-  "page": "https://bitbucket.org/eke/genesis-plus-gx",
-  "format": "7z",
+  "page": "https://github.com/ekeeke/Genesis-Plus-GX",
+  "format": "dol",
   "pin": {
-    "sha256": "9f5e467e84f4da124d8c068f4c230f47329a4d76848032e5bc1873f22a5a9f3d"
+    "sha256": "38fc68a594de1707fbc047247c5944ae5113ed136baea7530f1909775b128073"
   }
 }
