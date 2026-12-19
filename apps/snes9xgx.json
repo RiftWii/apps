@@ -22,8 +22,8 @@
   "page": "https://github.com/dborth/snes9xgx",
   "format": "zip",
   "pin": {
-    "sha256": "37e869691c23ef91f3238f174f594c175d42db6c14e88a11dc90dcd4e275668b",
-    "tag": "5.0.6"
+    "tag": "5.0.7",
+    "sha256": "65c98ad595e4182695fd09405f7d2e69745c9f5db70efdfb44eee297264d0c56"
   },
   "install": [
     {

@@ -22,8 +22,8 @@
   "page": "https://github.com/dborth/vbagx",
   "format": "zip",
   "pin": {
-    "sha256": "3fa544c75545f42e3a9e2bb884330d59e4ba04bab6df6f0ec3f543298223c729",
-    "tag": "3.0.6"
+    "tag": "3.0.7",
+    "sha256": "da6474cd2f09e1646ef6a3029d28f1b4e5b0b452a3313df3923e0055c96a2565"
   },
   "install": [
     {
