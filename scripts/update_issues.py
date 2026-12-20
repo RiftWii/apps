@@ -2,14 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """One issue per app with a new release waiting, so it isn't missed.
 
-Run by the daily update after it has committed the new pins on update/pins.
-For every manifest the commit changed, it opens an issue naming the old and
-new release and mentions the app's main developer, so they know their
-release is on its way into the Rift Store. On later runs:
+The daily update puts every new release that passes the store's checks
+straight into the store. One that fails is held on update/pins, and this
+script, run after that commit, opens an issue for each held manifest naming
+the old and new release and mentions the app's main developer, so they know
+why their release hasn't reached the Rift Store yet. On later runs:
 
 - an issue for the same release is left alone (no second mention);
 - an issue for an older release is closed when a newer one is waiting;
-- an issue whose release is now on main (the update was merged) is closed.
+- an issue whose release is now on main (it passed, or was merged) is closed.
 
 Only the standard library: the workflow runs it with `python3 -I`.
 
@@ -100,7 +101,7 @@ def main():
     store = os.environ["GITHUB_REPOSITORY"]
     base, changed = sys.argv[1], sys.argv[2:]
     api("POST", f"/repos/{store}/labels",
-        {"name": LABEL, "color": "1f6feb", "description": "A new release waits in the update pull request"})
+        {"name": LABEL, "color": "1f6feb", "description": "A new release failed the store's checks and waits for a maintainer"})
 
     # What waits now: app id -> (manifest, old tag, new tag).
     waiting = {}
@@ -141,13 +142,15 @@ def main():
         source = manifest.get("source", {}).get("github")
         if source:
             lines.append(f"- Release: https://github.com/{source}/releases/tag/{new_tag}")
-        lines.append(f"- Waiting in the daily update: {compare}")
+        lines.append(f"- Held here: {compare}")
         lines.append("")
-        lines.append("Players get it once a maintainer checks it and merges the update. "
-                     "This issue closes by itself then.")
+        lines.append("It didn't pass the store's checks (the file, its checksum, what it installs, "
+                     "or its icon), so the store keeps the older release for now. The daily update's "
+                     "run summary says what failed. This issue closes by itself once the release, "
+                     "or a newer one, is in the store.")
         developer = main_developer(github_repo(manifest))
         if developer:
-            lines += ["", f"@{developer}, a heads-up that your release is on its way into the Rift Store."]
+            lines += ["", f"@{developer}, a heads-up in case something in the release needs a fix."]
         lines += ["", f"<!-- app:{app} tag:{new_tag} -->"]
         made = api("POST", f"/repos/{store}/issues",
                    {"title": f"New release: {name} {new_tag}", "body": "\n".join(lines), "labels": [LABEL]})
