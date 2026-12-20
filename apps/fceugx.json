@@ -22,8 +22,8 @@
   "page": "https://github.com/dborth/fceugx",
   "format": "zip",
   "pin": {
-    "sha256": "8a1d18d4cac6366b52ce4145c9e34c9b81617632f20afd1f2c91b4abbe58398a",
-    "tag": "4.0.5"
+    "tag": "4.0.6",
+    "sha256": "8660956c078aed194150e16bd604347a306a2e08044fb10f928cef79d32255f2"
   },
   "install": [
     {

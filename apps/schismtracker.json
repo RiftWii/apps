@@ -20,8 +20,8 @@
   "page": "https://github.com/schismtracker/schismtracker",
   "format": "zip",
   "pin": {
-    "sha256": "fccb1b8becb7377b4a6581b55ceb9733c51794b0f0e9ca24ade2a0b7c5e971c5",
-    "tag": "20261102"
+    "tag": "20261217",
+    "sha256": "b03a20d4a3d775d61b9b3b30b4ecbf55f54a022c57a6a6a2a06f4b15b7b3c71a"
   },
   "install": [
     {
