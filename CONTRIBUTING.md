@@ -9,7 +9,7 @@ per app, reviewed in a pull request.
 
 We never host your app. The list points at **your own release file**
 and locks it by its checksum (SHA-256), so a Wii only ever installs the
-exact file a maintainer approved. When you publish a new version, the
+exact file the list was checked against. When you publish a new version, the
 store picks it up for you (see [Updates](#updates)).
 
 ---
@@ -132,8 +132,12 @@ sees it the next time the store opens.
 ## Updates
 
 - **GitHub releases**: nothing to do. Once a day the list is moved to each
-  app's newest release, in one pull request a maintainer checks and
-  merges.
+  app's newest release, which reaches players as soon as it passes the
+  store's checks (the file downloads, matches, installs where it should,
+  and has a usable icon). If it fails, you get an issue saying so. Give
+  each version its own tag: a release whose files are replaced in place
+  (one called "latest", say) is skipped, as its checksum would stop
+  matching.
 - **Elsewhere**: open a pull request with the new `url`, `version`,
   `released` and `pin`.
 

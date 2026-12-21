@@ -2,10 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Once a day: pin every GitHub app to its newest release (or a nightly
-# fork's newest build) and open one pull request with the new pins. Nothing
-# changes for players until a maintainer merges it: the review is the
-# approval. Each waiting release also gets an issue that mentions the app's
-# main developer (scripts/update_issues.py), so no update goes unnoticed.
+# fork's newest build), check the new pins exactly as publish does, and put
+# the ones that pass straight into the store. A pin that fails a check is
+# held back on the update/pins branch for a maintainer, and gets an issue
+# that mentions the app's main developer (scripts/update_issues.py).
+#
+# Only apps already on the list are moved, and only to a release of the
+# repository their manifest names. A new app, or a change to anything but a
+# pin, still needs a reviewed pull request.
 name: update
 
 on:
@@ -15,8 +19,8 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
   issues: write
+  actions: write
 
 concurrency:
   group: update
@@ -41,7 +45,14 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/app_list.py
+            tools/app_list_check.cpp
+            src/net/applist.cpp
+            include/riftwii/applist.hpp
+            include/riftwii/jsonreader.hpp
           sparse-checkout-cone-mode: false
+
+      - name: Build app_list_check
+        run: sh scripts/build_app_list_check.sh riftwii "$RUNNER_TEMP/app_list_check"
 
       - name: Restore downloaded files
         uses: actions/cache/restore@v4
@@ -55,37 +66,100 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 -I riftwii/tools/app_list.py --cache .app-cache update apps | tee "$RUNNER_TEMP/update.txt"
 
-      # One branch, replaced each day, so there is at most one open update.
-      - name: Open the pull request
+      # The same check publish runs: every pinned file downloaded and matched
+      # against its SHA-256, installs and icons checked, and the list read
+      # back by the Wii's own parser. An app that fails is put back to the
+      # pin it had and held for a maintainer; the rest are checked again.
+      - name: Check the new pins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git diff --name-only -- apps > "$RUNNER_TEMP/changed.txt"
+          : > "$RUNNER_TEMP/held.txt"
+          mkdir -p "$RUNNER_TEMP/held"
+          if [ ! -s "$RUNNER_TEMP/changed.txt" ]; then
+            echo "Every app is on its newest release."
+            exit 0
+          fi
+          check() {
+            python3 -I riftwii/tools/app_list.py --cache .app-cache \
+              --check-tool "$RUNNER_TEMP/app_list_check" check apps 2> "$RUNNER_TEMP/problems.txt"
+          }
+          if check; then
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/problems.txt"
+          cp "$RUNNER_TEMP/problems.txt" "$RUNNER_TEMP/first-problems.txt"
+          # Keep every new pin aside, so a held one can go to update/pins.
+          xargs -a "$RUNNER_TEMP/changed.txt" cp -t "$RUNNER_TEMP/held/"
+          while read -r path; do
+            if grep -qF "  $(basename "$path"):" "$RUNNER_TEMP/problems.txt"; then
+              echo "$path" >> "$RUNNER_TEMP/held.txt"
+            fi
+          done < "$RUNNER_TEMP/changed.txt"
+          # A problem no new pin explains (a network error, an app that was
+          # already broken): hold every new pin rather than guess.
+          if [ ! -s "$RUNNER_TEMP/held.txt" ]; then
+            cp "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/held.txt"
+          fi
+          xargs -a "$RUNNER_TEMP/held.txt" git checkout --
+          if git diff --quiet -- apps; then
+            echo "::warning::Every new pin is held for a maintainer."
+            exit 0
+          fi
+          if ! check; then
+            cat "$RUNNER_TEMP/problems.txt"
+            echo "::warning::The list still fails without the held pins; holding every new pin."
+            git checkout -- apps
+            cp "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/held.txt"
+          fi
+
+      - name: Put the passing pins in the store
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- apps; then
-            echo "Every app is on its newest release."
-            : > "$RUNNER_TEMP/changed.txt"
-            exit 0
-          fi
           git config user.name "riftwii"
           git config user.email "riftwii@localhost"
-          git switch -C update/pins
-          git add apps
-          git diff --cached --name-only > "$RUNNER_TEMP/changed.txt"
-          git commit -q -m "New releases: $(git diff --cached --name-only | sed 's#apps/##; s#\.json##' | paste -sd ' ' -)"
-          git push -f origin update/pins
-          if ! gh pr view update/pins --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            { echo "New releases pinned by the daily update. Check each one before merging:"; echo; grep "pinned" "$RUNNER_TEMP/update.txt" | sed 's/^/- /'; } > "$RUNNER_TEMP/body.md"
-            # The organization may not let workflows open pull requests:
-            # then the branch is there for a maintainer to open one.
-            if ! gh pr create --base main --head update/pins --title "New app releases" --body-file "$RUNNER_TEMP/body.md"; then
-              echo "::notice::New pins are on the update/pins branch; open a pull request from it: https://github.com/${{ github.repository }}/compare/main...update/pins"
-            fi
+          if git diff --quiet -- apps; then
+            echo "Nothing new to publish."
+            exit 0
           fi
+          git add apps
+          git commit -q -m "New releases: $(git diff --cached --name-only | sed 's#apps/##; s#\.json##' | paste -sd ' ' -)"
+          git push origin HEAD:main
+          # A push made with this workflow's token starts no other workflow,
+          # so start publish by hand.
+          gh workflow run publish.yml --ref main
+          { echo "### In the store now"; echo; grep -E ": (pinned|file replaced in) " "$RUNNER_TEMP/update.txt" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
 
-      # Runs every day, also when nothing is new, so an issue whose release
-      # was merged is closed.
+      # One branch, replaced each day, so at most one set of held pins waits.
+      - name: Hold the failing pins for a maintainer
+        run: |
+          if [ ! -s "$RUNNER_TEMP/held.txt" ]; then
+            git push origin --delete update/pins 2> /dev/null || true
+            exit 0
+          fi
+          git switch -C update/pins
+          while read -r path; do
+            cp "$RUNNER_TEMP/held/$(basename "$path")" "$path"
+          done < "$RUNNER_TEMP/held.txt"
+          git add apps
+          git commit -q -m "Held for review: $(git diff --cached --name-only | sed 's#apps/##; s#\.json##' | paste -sd ' ' -)"
+          git push -f origin update/pins
+          {
+            echo "### Held for a maintainer"
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/first-problems.txt"
+            echo
+            echo "Open a pull request from https://github.com/${{ github.repository }}/compare/main...update/pins once they are fixed or checked."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::$(wc -l < "$RUNNER_TEMP/held.txt") new pin(s) held on update/pins; see the run summary."
+
+      # Runs every day, also when nothing is new: an issue whose release is
+      # now in the store is closed, and a held release gets one.
       - name: Tell the developers
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          base=$(git rev-parse main)
-          xargs -a "$RUNNER_TEMP/changed.txt" python3 -I scripts/update_issues.py "$base"
+          git fetch -q origin main
+          xargs -a "$RUNNER_TEMP/held.txt" python3 -I scripts/update_issues.py origin/main

@@ -10,7 +10,7 @@ each app's icon beside it.
 
 No app is hosted here. The list points at each app's own release file, on
 GitHub or on its author's site, and pins it by its SHA-256, so a Wii only
-installs the exact file a maintainer approved.
+installs the exact file the list was checked against.
 
 The format, and what RiftWii accepts, is in RiftWii's
 [docs/APPSTORE.md](https://github.com/KakarottoCake/Riftwii/blob/main/docs/APPSTORE.md).
@@ -32,10 +32,12 @@ pinned issue). In short:
 ## New versions
 
 **update** runs once a day: it pins every GitHub app to its newest release
-and opens one pull request, "New app releases". Nothing reaches players
-until a maintainer merges it. (A pull request opened by a workflow does not
-start other workflows: run **validate** on it by hand, or push to its
-branch.)
+(never a moving one such as a release called "latest" whose files get
+replaced), checks the new pins exactly as **publish** does, and puts the
+ones that pass straight into the store. A pin that fails is held on the
+`update/pins` branch, and its app gets an issue; open a pull request from
+that branch once it is sorted. Only pins move this way: a new app, or any
+other change to a manifest, still goes through a reviewed pull request.
 
 Apps whose authors publish no builds can be built by a nightly fork in the
 RiftWii organization: it follows the app's main branch, builds it when
