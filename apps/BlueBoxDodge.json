@@ -16,11 +16,11 @@
   "format": "zip",
   "pin": {
     "tag": "v1.0",
-    "sha256": "9fd5799cb967724369beccea2874abec61c8c1777fd425701ef330b95f7958da"
+    "sha256": "395d9c6e8798e8e09c20da19d3446d6ce213a52d7d1040517f86c87d0db47561"
   },
   "install": [
     {
-      "from": "BlueBoxDodge/",
+      "from": "BlueBoxDodge/BlueBoxDodge/",
       "to": "apps/BlueBoxDodge/"
     }
   ]

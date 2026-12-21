@@ -27,7 +27,7 @@
     }
   ],
   "pin": {
-    "tag": "v1.8",
-    "sha256": "22eee6e0b861d3bd63de7611ac95d2d5a75a5a85fead71c5bb3c6d103b2e7fc7"
+    "tag": "v1.8.3",
+    "sha256": "1a70bd8a217a6e48e3ed4f7b34205869e9fc17fc15d88b5e54a62f94074a8ef8"
   }
 }
