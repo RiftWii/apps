@@ -6,7 +6,7 @@
   "description": "YouTube TV-style media player for Nintendo Wii with Shorts, channels, search, and proxy streaming.",
   "license": "GPL-3.0",
   "page": "https://github.com/aidaninvents/WiiTube",
-  "platforms": ["wii", "vwii", "mini"],
+  "platforms": ["wii", "vwii"],
   "controllers": ["wiimote", "classic", "gamecube"],
   "source": {"github": "aidaninvents/WiiTube", "asset": "WiiTube.zip"},
   "format": "zip",
