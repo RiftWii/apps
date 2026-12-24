@@ -19,8 +19,8 @@
   "page": "https://github.com/PowFPS1/WiiMedic",
   "format": "zip",
   "pin": {
-    "sha256": "877211e2f14b32b0125113a2c19c5d9f584883071c92f961f980913e13b3af54",
-    "tag": "v1.3.2"
+    "tag": "v1.4.0",
+    "sha256": "1e6099e426f790a9631a18bdac3546107939cf69643bdabb240f4fa9d04b4914"
   },
   "install": [
     {

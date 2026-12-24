@@ -22,7 +22,7 @@
   "page": "https://github.com/mgba-emu/mgba",
   "format": "7z",
   "pin": {
-    "sha256": "963c1db137ad35451f03de5a978fffc57c3b898d0d45111568dbee5c8b0e004e",
-    "tag": "0.10.5"
+    "tag": "0.11.0",
+    "sha256": "e61b257a425bf3c5fe2b8f3f744ec2565a3de4d2491c653226a5d81735edf5f8"
   }
 }

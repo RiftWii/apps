@@ -17,8 +17,8 @@
   },
   "format": "zip",
   "pin": {
-    "tag": "v1.1.1",
-    "sha256": "d92d874cee633965eee33916f83bebc5e452d8077c9b60d4780f62e11804fa03"
+    "tag": "v1.2.0",
+    "sha256": "12e882ab5bc0344c68b3113e4be93bcdbac2bccd1f718f6c1e1be885937ba48c"
   },
   "install": [
     {
