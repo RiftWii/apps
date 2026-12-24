@@ -1,0 +1,33 @@
+{
+  "id": "WiiTTP",
+  "name": "WiiTTP",
+  "author": "varadig",
+  "category": "system",
+  "description": "Manage your SD card and USB drive from a computer's web browser. It has no password, so use it on your home network only.",
+  "license": "MIT",
+  "page": "https://github.com/varadig/WiiTTP",
+  "platforms": [
+    "wii",
+    "vwii"
+  ],
+  "controllers": [
+    "wiimote",
+    "classic",
+    "gamecube"
+  ],
+  "source": {
+    "github": "varadig/WiiTTP",
+    "asset": "WiiTTP-*.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v1.4.3",
+    "sha256": "08f2832d2fb83204c72187af61963b14349137d998c84fdb82474df36275b46b"
+  },
+  "install": [
+    {
+      "from": "apps/WiiTTP/",
+      "to": "apps/WiiTTP/"
+    }
+  ]
+}

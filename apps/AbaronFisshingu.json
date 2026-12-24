@@ -1,0 +1,32 @@
+{
+  "id": "AbaronFisshingu",
+  "name": "Abaron Fisshingu (demo)",
+  "author": "ColdHorizon",
+  "category": "games",
+  "description": "Fish the rivers and oceans of a made-up solar system, from small fish to monsters that fight back. A demo.",
+  "page": "https://github.com/ColdHorizon/Abaron_Fisshingu",
+  "platforms": [
+    "wii",
+    "vwii",
+    "mini"
+  ],
+  "controllers": [
+    "wiimote",
+    "gamecube"
+  ],
+  "source": {
+    "github": "ColdHorizon/Abaron_Fisshingu",
+    "asset": "AbaronFisshingu.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "Demo",
+    "sha256": "e063f90d7388a2ce86bf4fb716f30d624db78b56530fa81ec8549e1911799580"
+  },
+  "install": [
+    {
+      "from": "AbaronFisshingu/apps/AbaronFisshingu/",
+      "to": "apps/AbaronFisshingu/"
+    }
+  ]
+}

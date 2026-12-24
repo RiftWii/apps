@@ -1,0 +1,40 @@
+{
+  "id": "glimmerdeep",
+  "name": "Glimmerdeep",
+  "author": "Faraaz Jan",
+  "category": "games",
+  "description": "A 16-bit dungeon action game with new levels each run, alone or in co-op on one Wii or online.",
+  "page": "https://github.com/faqro/glimmerdeep-wii",
+  "platforms": [
+    "wii",
+    "vwii"
+  ],
+  "controllers": [
+    "wiimote",
+    "nunchuk",
+    "classic",
+    "gamecube"
+  ],
+  "source": {
+    "github": "faqro/glimmerdeep-wii",
+    "asset": "glimmerdeep-wii.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v1.11.1r2",
+    "sha256": "b8cf2822f9c280ca9c6c4e47c693316d26bba3634aaf1333d69304c9ef5206cf"
+  },
+  "install": [
+    {
+      "from": "apps/glimmerdeep/",
+      "to": "apps/glimmerdeep/"
+    },
+    {
+      "from": "glimmerdeep/",
+      "to": "glimmerdeep/"
+    }
+  ],
+  "data_folders": [
+    "glimmerdeep"
+  ]
+}

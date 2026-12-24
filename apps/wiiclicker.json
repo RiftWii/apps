@@ -1,0 +1,31 @@
+{
+  "id": "wiiclicker",
+  "name": "Wii Clicker",
+  "author": "SimonYT",
+  "category": "games",
+  "description": "A small clicker game in plain text: press A for coins and spend them on upgrades, rebirths and mystery boxes.",
+  "page": "https://github.com/SimonYTB/Wii-clicker",
+  "platforms": [
+    "wii",
+    "vwii",
+    "mini"
+  ],
+  "controllers": [
+    "wiimote"
+  ],
+  "source": {
+    "github": "SimonYTB/Wii-clicker",
+    "asset": "Wii.clicker.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "1.0.0",
+    "sha256": "6543ff4cd208f186c17d9a51bd86d72861b77bd10428ae851b1de8c6204c1dd0"
+  },
+  "install": [
+    {
+      "from": "apps/Wii clicker/",
+      "to": "apps/wiiclicker/"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "archiive",
+  "name": "Archiive",
+  "author": "giggles",
+  "category": "media",
+  "description": "Browse the Internet Archive: play its music, radio shows and films, look at pictures and read books, or save them to the SD card.",
+  "license": "MIT",
+  "page": "https://github.com/giggles848/Archiive",
+  "platforms": [
+    "wii",
+    "vwii"
+  ],
+  "controllers": [
+    "wiimote",
+    "gamecube",
+    "keyboard"
+  ],
+  "source": {
+    "github": "giggles848/Archiive",
+    "asset": "Archiive.zip"
+  },
+  "format": "zip",
+  "pin": {
+    "tag": "v0.2",
+    "sha256": "ee9f5f6a2339b3fe3df336ce9541f833f0c872422235be62323a8309272bead8"
+  },
+  "install": [
+    {
+      "from": "apps/archiive/",
+      "to": "apps/archiive/"
+    }
+  ]
+}
