@@ -17,12 +17,12 @@
   ],
   "source": {
     "url": "https://owensoft.net/project/newogame/dl/newozero.zip",
-    "version": "4.46"
+    "version": "4.8"
   },
   "page": "https://owensoft.net/project/newogame/",
   "format": "zip",
   "pin": {
-    "sha256": "9bf9d2c7d62fc8244e6f1f993d30dd7e217be05648d620983403b01bd7a989fc"
+    "sha256": "2a130423515368b1c3519e2eade071aeb5b09068aa3e16153228e583f684da1a"
   },
   "install": [
     {
