@@ -10,8 +10,8 @@
   "controllers": ["wiimote"],
   "source": {"github": "aidaninvents/WiiTube-Channel-Installer", "asset": "WiiTubeChannelInstaller.zip"},
   "format": "zip",
-  "install": [
-    {"from": "apps/wiitube-installer/", "to": "apps/wiitube-installer/"}
+    "install": [
+    {"from": "apps/wiitube-installer/", "to": "apps/wiitube-channel-installer/"}
   ],
   "pin": {
     "tag": "v1.2.2",
