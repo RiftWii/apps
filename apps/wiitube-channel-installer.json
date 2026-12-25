@@ -1,0 +1,20 @@
+{
+  "id": "wiitube-channel-installer",
+  "name": "Wii Tube Channel Installer",
+  "author": "aidaninvents",
+  "category": "media",
+  "description": "Channel Installer for Wii Tube.",
+  "license": "GPL-3.0",
+  "page": "https://github.com/aidaninvents/WiiTube-Channel-Installer",
+  "platforms": ["wii"],
+  "controllers": ["wiimote"],
+  "source": {"github": "aidaninvents/WiiTube-Channel-Installer", "asset": "WiiTubeChannelInstaller.zip"},
+  "format": "zip",
+  "install": [
+    {"from": "apps/wiitube-installer/", "to": "apps/wiitube-installer/"}
+  ],
+  "pin": {
+    "tag": "v1.2.2",
+    "sha256": "f50c2a0a8c06f0d57df9673c713eaf980ee663e139b6ec0eb7e26648512d4317"
+  }
+}
